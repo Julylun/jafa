@@ -1,5 +1,4 @@
 "use client";
-
 import {
   ReactFlow,
   applyNodeChanges,
@@ -14,14 +13,33 @@ import {
 } from "@xyflow/react";
 import { useState, useCallback } from "react";
 import "@xyflow/react/dist/style.css";
+import CustomNode from "./customNode";
+import { fakeNodes } from "../fakeData/nodeData";
+
+const NodeTypes = {
+  customNode: CustomNode,
+};
 
 export default function Board() {
-  const [nodes, setNodes] = useState<Node[]>([
-    { id: "1", position: { x: 50, y: 50 }, data: { label: "Node 1" } },
-    { id: "2", position: { x: 250, y: 50 }, data: { label: "Node 2" } },
+  const [nodes, setNodes] = useState<Node[]>(fakeNodes);
+  const [edges, setEdges] = useState<Edge[]>([
+    {
+      id: "edge-1",
+      source: "3",
+      target: "1",
+      targetHandle: "mom",
+      animated: true,
+      type: "step",
+    },
+    {
+      id: "edge-2",
+      source: "2",
+      target: "1",
+      targetHandle: "dad",
+      animated: true,
+      type: "step",
+    },
   ]);
-
-  const [edges, setEdges] = useState<Edge[]>([]);
 
   const onConnect = useCallback((params: Edge | Connection) => {
     setEdges((eds) => addEdge(params, eds));
@@ -31,11 +49,11 @@ export default function Board() {
     <div className="w-full h-full bg-white">
       <ReactFlow
         nodes={nodes}
-        // nodeTypes={{ custom: CustomNode }}
+        nodeTypes={NodeTypes}
         edges={edges}
         onNodesChange={applyNodeChanges}
         onEdgesChange={applyEdgeChanges}
-        onConnect={addEdge}
+        onConnect={onConnect}
       >
         <Background />
         <Controls />
