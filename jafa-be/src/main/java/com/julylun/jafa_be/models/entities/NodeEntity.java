@@ -21,7 +21,7 @@ public class NodeEntity {
 
     private String lastName;
 
-    private boolean isAlive;
+    private boolean alive;
 
     private String image;
 

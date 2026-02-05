@@ -9,9 +9,19 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.julylun.jafa_be.dtos.node.NodeCreateDto;
+import com.julylun.jafa_be.exceptions.InternalServerErrorException;
+import com.julylun.jafa_be.exceptions.MethodArgumentNotValidException;
+import com.julylun.jafa_be.exceptions.NotFoundException;
 import com.julylun.jafa_be.models.entities.NodeEntity;
 import com.julylun.jafa_be.models.response.ApiResponse;
 import com.julylun.jafa_be.services.NodeService;
+import java.util.Objects;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import org.springframework.web.bind.annotation.PostMapping;
 
@@ -30,27 +40,25 @@ public class NodeController {
         return "Hello world";
     }
 
-    @PostMapping()
-    public ResponseEntity<ApiResponse<NodeEntity>> create(@ModelAttribute NodeCreateDto nodeCreateDto) {
-        try {
-            if (Objects.isNull(nodeCreateDto))
-                throw new Exception("Error");
+    @PostMapping
+    public ResponseEntity<ApiResponse<NodeEntity>> create(
+        @ModelAttribute NodeCreateDto nodeCreateDto
+    ) {
+        // try{
+            if (Objects.isNull(nodeCreateDto)) throw new MethodArgumentNotValidException("Missing payload");
 
             NodeEntity nodeEntity = new NodeEntity();
 
             // Do their mom & dad exist
             if (Objects.nonNull(nodeCreateDto.dadId)) {
                 NodeEntity dadNodeEntity = this.nodeService.getById(nodeCreateDto.dadId);
-                if (Objects.isNull(dadNodeEntity))
-                    throw new Exception("Error");
+                if (Objects.isNull(dadNodeEntity)) throw new NotFoundException("Dad does not exist in database");
                 nodeEntity.setDad(dadNodeEntity);
             }
 
             if (Objects.nonNull(nodeCreateDto.monId)) {
                 NodeEntity momNodeEntity = this.nodeService.getById(nodeCreateDto.monId);
-
-                if (Objects.isNull(momNodeEntity))
-                    throw new Exception("Error");
+                if (Objects.isNull(momNodeEntity)) throw new NotFoundException("Mom does not exist in database");
                 nodeEntity.setMom(momNodeEntity);
             }
 
@@ -58,14 +66,13 @@ public class NodeController {
             nodeEntity.setFirstName(nodeCreateDto.firstName);
             nodeEntity.setPositionX(nodeCreateDto.positionX);
             nodeEntity.setPositionY(nodeCreateDto.positionY);
-            nodeEntity.setAlive(nodeCreateDto.isAlive);
+            nodeEntity.setAlive(nodeCreateDto.alive);
 
             if (Objects.nonNull(nodeCreateDto.image))
                 nodeEntity.setImage(nodeCreateDto.image);
 
             NodeEntity savedNode = nodeService.create(nodeEntity);
-            if (Objects.isNull(savedNode))
-                throw new Exception("Error");
+            if (Objects.isNull(savedNode)) throw new InternalServerErrorException("Can not save node to database. An unknown error occured.");
 
             ApiResponse response = ApiResponse.<NodeEntity>builder()
                     .code(200)
@@ -74,16 +81,15 @@ public class NodeController {
                     .build();
 
             return ResponseEntity.ok(response);
-        } catch (Exception e) {
-            e.printStackTrace();
-            ApiResponse response = ApiResponse.<NodeEntity>builder()
-                    .code(500)
-                    .message("Failed while creating node")
-                    .result(null)
-                    .build();
+        // } catch (Exception e) {
+        //     e.printStackTrace();
+        //     ApiResponse response = ApiResponse.<NodeEntity>builder()
+        //             .code(500)
+        //             .message("Failed while creating node")
+        //             .result(null)
+        //             .build();
 
-            return ResponseEntity.ofNullable(response);
-        }
+        //     return ResponseEntity.ofNullable(response);
+        // }
     }
-
 }

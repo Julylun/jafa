@@ -14,7 +14,7 @@ public class NodeCreateDto {
     @NotBlank(message = "Lastname should not be blank")
     public String lastName;
 
-    public boolean isAlive = true;
+    public boolean alive = true;
     public String image = "__default__";
 
     @NotNull(message = "Position X should not be null")

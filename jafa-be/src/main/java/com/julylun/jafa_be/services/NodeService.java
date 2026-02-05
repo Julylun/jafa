@@ -9,6 +9,7 @@ import com.julylun.jafa_be.repositories.NodeRepository;
 
 @Service
 public class NodeService {
+
     private final NodeRepository nodeRepository;
 
     public NodeService(NodeRepository nodeRepository) {
