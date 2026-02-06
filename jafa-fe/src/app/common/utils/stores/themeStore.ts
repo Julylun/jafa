@@ -1,5 +1,5 @@
-import { StorageKey } from "../constaints/storageKey";
-import { defaultTheme } from "../constaints/defaultSettings";
+import { StorageKey } from "../../constaints/storageKey";
+import { defaultTheme } from "../../constaints/defaultSettings";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 

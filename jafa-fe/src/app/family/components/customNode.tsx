@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Divider from "./Divider";
-import { useThemeStore } from "../../common/utils/themeStore";
+import { useThemeStore } from "../../common/utils/stores/themeStore";
 import { useState } from "react";
 import { Handle, Position } from "@xyflow/react";
 
