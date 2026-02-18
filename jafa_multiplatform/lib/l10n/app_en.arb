@@ -1,0 +1,17 @@
+{
+  "addNode": "Add Node",
+  "askAi": "Ask AI",
+  "switchToLight": "Switch to Light Theme",
+  "switchToDark": "Switch to Dark Theme",
+  "addMemberTitle": "Add New Member",
+  "firstNameLabel": "First Name",
+  "lastNameLabel": "Last Name",
+  "cancel": "Cancel",
+  "add": "Add",
+  "alive": "Alive",
+  "deceased": "Deceased",
+  "errorLoading": "Error loading data: ",
+  "expandedInfo": "Expanded info here",
+  "editNode": "Edit Node",
+  "deleteNode": "Delete Node"
+}

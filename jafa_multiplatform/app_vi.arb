@@ -1,0 +1,17 @@
+{
+  "addNode": "Thêm node",
+  "askAi": "Hỏi AI",
+  "switchToLight": "Chuyển sang Light Theme",
+  "switchToDark": "Chuyển sang Dark Theme",
+  "addMemberTitle": "Thêm thành viên mới",
+  "firstNameLabel": "Họ (First Name)",
+  "lastNameLabel": "Tên (Last Name)",
+  "cancel": "Hủy",
+  "add": "Thêm",
+  "alive": "Còn sống",
+  "deceased": "Đã mất",
+  "errorLoading": "Lỗi tải dữ liệu: ",
+  "expandedInfo": "Thông tin mở rộng tại đây",
+  "editNode": "Sửa thông tin",
+  "deleteNode": "Xóa thành viên"
+}

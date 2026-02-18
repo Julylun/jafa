@@ -1,5 +1,7 @@
 package com.julylun.jafa_be.models.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -30,10 +32,12 @@ public class NodeEntity {
     private Long positionY;
 
     @OneToOne()
-    @JoinColumn(name = "id")
+    @JoinColumn(name = "dad_id")
+    @JsonIgnoreProperties({"dad", "mom"})
     private NodeEntity dad;
 
     @OneToOne()
-    @JoinColumn(name = "id")
+    @JoinColumn(name = "mom_id")
+    @JsonIgnoreProperties({"dad", "mom"})
     private NodeEntity mom;
 }

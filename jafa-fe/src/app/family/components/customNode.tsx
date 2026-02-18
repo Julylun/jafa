@@ -45,13 +45,13 @@ const CustomNode = ({
     firstName: string;
     lastName: string;
     birthDate: Date;
-    gender: int;
+    gender: number;
     isAlive: boolean;
   };
 }) => {
-  const themeMode = useThemeStore((state) => state.settings.theme.mode);
+  const themeMode = useThemeStore((state: any) => state.settings.theme.mode);
   const nodeAppearanceSettings = useThemeStore(
-    (state) => state.settings.theme.node_appearance,
+    (state: any) => state.settings.theme.node_appearance,
   );
 
   const [informationExpanded, setInformationExpanded] = useState(false);
@@ -77,7 +77,7 @@ const CustomNode = ({
       />
       <Handle
         type="target"
-        position={Position.top}
+        position={Position.Top}
         id="mom"
         style={{
           width: 10,
